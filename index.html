@@ -140,8 +140,13 @@ blockquote{border-left:3px solid var(--gold);padding:6px 0 6px 22px;font-size:21
 
 /* CLIENTS */
 .clients{background:var(--bg2);text-align:center}
-.clients .logo-panel{background:#fff;border-radius:8px;padding:30px;max-width:900px;margin:0 auto}
-.clients .logo-panel img{margin:0 auto}
+.logo-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.logo-grid div{background:var(--bg2);display:grid;place-items:center;padding:18px;height:130px}
+.logo-grid img{max-height:64px;max-width:100%;width:auto;object-fit:contain;opacity:.75;transition:.25s}
+.logo-grid div:hover img{opacity:1}
+.brand-logos{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-bottom:34px}
+.brand-logos img{height:34px;width:auto}
+.brand-logos span{font-family:Anton,sans-serif;font-size:30px;letter-spacing:.04em}
 
 /* BRANDS */
 .brands-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center}
@@ -216,6 +221,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .steps,.core-imgs,.why-grid{grid-template-columns:1fr 1fr}
   .svc-img img{min-height:360px;max-height:520px}
   .prod-gallery{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+  .logo-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .g1,.g2,.g3,.g4,.g5,.g6,.g7{grid-column:span 1;grid-row:span 1}
   .g1{grid-column:span 2;grid-row:span 2}
 }
@@ -223,6 +229,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .wrap{padding:0 18px}
   .steps,.core-imgs,.why-grid{grid-template-columns:1fr}
   .make ul{columns:1}
+  .logo-grid div{padding:10px 8px;height:84px}
+  .logo-grid img{max-height:38px}
   .row2{grid-template-columns:1fr}
   .info li{grid-template-columns:1fr;gap:2px}
   .catalog a{flex-basis:200px}
@@ -468,9 +476,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="reveal" style="margin-bottom:46px">
       <span class="eyebrow">My network</span>
       <h2 class="display" style="font-size:clamp(44px,7vw,88px);margin-top:14px">Trusted <span class="gold">by</span></h2>
-      <p style="color:var(--muted);max-width:560px;margin:16px auto 0">Dipercayai oleh klinik, sekolah renang, pengedar dan syarikat korporat di seluruh Malaysia.</p>
+      <p style="color:var(--muted);max-width:560px;margin:16px auto 0">Dipercayai oleh GLC, universiti awam, agensi dan jenama terkenal di seluruh Malaysia.</p>
     </div>
-    <div class="logo-panel reveal"><img src="img/logo-klien.jpg" alt="Logo klien kilangbuatbaju.com" loading="lazy"></div>
+    <div class="logo-grid reveal">
+      <div><img src="img/klien/logo-05.png" alt="Petronas" loading="lazy"></div>
+      <div><img src="img/klien/logo-08.png" alt="Tenaga Nasional" loading="lazy"></div>
+      <div><img src="img/klien/logo-04.png" alt="Universiti Teknologi MARA" loading="lazy"></div>
+      <div><img src="img/klien/logo-09.png" alt="Universiti Malaya" loading="lazy"></div>
+      <div><img src="img/klien/logo-10.png" alt="Universiti Putra Malaysia" loading="lazy"></div>
+      <div><img src="img/klien/logo-11.png" alt="Universiti Teknologi Petronas" loading="lazy"></div>
+      <div><img src="img/klien/logo-07.png" alt="Multimedia University" loading="lazy"></div>
+      <div><img src="img/klien/logo-06.png" alt="GMI" loading="lazy"></div>
+      <div><img src="img/klien/logo-21.png" alt="Pos Malaysia" loading="lazy"></div>
+      <div><img src="img/klien/logo-18.png" alt="KFC" loading="lazy"></div>
+      <div><img src="img/klien/logo-03.png" alt="Cakenis" loading="lazy"></div>
+      <div><img src="img/klien/logo-12.png" alt="Nasty" loading="lazy"></div>
+      <div><img src="img/klien/logo-13.png" alt="Pekema" loading="lazy"></div>
+      <div><img src="img/klien/logo-14.png" alt="Klinik pergigian" loading="lazy"></div>
+      <div><img src="img/klien/logo-15.png" alt="Pondok Minang" loading="lazy"></div>
+      <div><img src="img/klien/logo-16.png" alt="Pociato" loading="lazy"></div>
+      <div><img src="img/klien/logo-17.png" alt="Mokky's" loading="lazy"></div>
+      <div><img src="img/klien/logo-19.png" alt="Bello & Co" loading="lazy"></div>
+      <div><img src="img/klien/logo-20.png" alt="Klien" loading="lazy"></div>
+      <div><img src="img/klien/logo-22.png" alt="Syokpod" loading="lazy"></div>
+      <div><img src="img/klien/logo-23.png" alt="Susano" loading="lazy"></div>
+      <div><img src="img/klien/logo-24.png" alt="Klien" loading="lazy"></div>
+      <div><img src="img/klien/logo-25.png" alt="Taguwaruwa Malaysia" loading="lazy"></div>
+      <div><img src="img/klien/logo-26.png" alt="Laila Fabrika" loading="lazy"></div>
+      <div><img src="img/klien/logo-27.png" alt="Politeknik Ungku Omar" loading="lazy"></div>
+      <div><img src="img/klien/logo-28.png" alt="Fiezta Football Academy" loading="lazy"></div>
+      <div><img src="img/klien/logo-29.png" alt="MCC Lifestyle" loading="lazy"></div>
+      <div><img src="img/klien/logo-30.png" alt="Klien" loading="lazy"></div>
+    </div>
   </div>
 </section>
 
@@ -482,7 +519,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2 class="display">We don't just <span class="gold">produce</span></h2>
       <p class="sub">We do own retail brands to deep dive your need.</p>
       <p>Kami juga jalankan brand retail sendiri. Sebab itu kami faham apa yang pelanggan akhir mahu: fabrik yang selesa, potongan yang cantik dan design yang laku.</p>
-      <div class="brand-names"><span>KIMYRA</span><span>FATYRA</span><span>BOXLAB</span></div>
+      <div class="brand-logos"><img src="img/brand/kimyra.png" alt="KIMYRA"><img src="img/brand/boxlab.png" alt="BOXLAB"><span>FATYRA</span></div>
       <div class="quote-sig">“It is my passion to produce <span class="gold">good product</span>.”<small>Muhammad Fitri, COO Kimyra International Sdn Bhd</small></div>
     </div>
     <div class="brand-imgs reveal">
