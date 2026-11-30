@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KILANGBUATBAJU.COM | Kilang Pakaian Korporat In-House</title>
+<meta name="description" content="Kilang pakaian in-house untuk korporat, kerajaan dan NGO. Reka bentuk, cetakan, heat transfer hingga jahitan akhir di bawah satu bumbung. 17 tahun pengalaman. Minimum 10 helai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a; --bg2:#121212; --card:#171717; --line:#2a2a2a;
+  --gold:#F5B700; --gold2:#FFD34D; --text:#f3f3f3; --muted:#a3a3a3;
+  --maxw:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.display{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:.95;font-weight:400}
+.gold{color:var(--gold)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--gold)}
+section{padding:110px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(44px,7vw,88px);margin-top:14px}
+.sec-head p{max-width:440px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;font-weight:700;font-size:15px;transition:.2s;border:2px solid var(--gold)}
+.btn-gold{background:var(--gold);color:#111}
+.btn-gold:hover{background:var(--gold2);border-color:var(--gold2)}
+.btn-ghost{color:var(--text);border-color:#555}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn svg{width:18px;height:18px}
+
+/* NAV */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
+header.scrolled{background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{font-family:Anton,sans-serif;font-size:22px;letter-spacing:.03em}
+.brand span{color:var(--gold)}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:14px;font-weight:500}
+.nav ul a{color:#d4d4d4}
+.nav ul a:hover{color:var(--gold)}
+.nav .btn{padding:11px 20px;font-size:14px}
+.burger{display:none;background:none;border:0;color:var(--text);width:44px;height:44px}
+.burger svg{width:28px;height:28px}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:140px 0 70px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url(img/hero.jpg) center/cover no-repeat}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.95) 0%,rgba(10,10,10,.75) 45%,rgba(10,10,10,.2) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 40%)}
+.hero .wrap{position:relative;width:100%}
+.hero h1{font-size:clamp(58px,10.5vw,150px);margin:22px 0 26px;max-width:900px}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:#d4d4d4;max-width:560px;margin-bottom:36px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;border-top:1px solid var(--line)}
+.trust div{padding:22px 20px 0 0}
+.trust b{display:block;font-family:Anton,sans-serif;font-size:36px;font-weight:400;color:var(--gold);line-height:1.1}
+.trust span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+.about h2{font-size:clamp(48px,7vw,96px);margin:16px 0 30px}
+.about p{color:#cfcfcf;margin-bottom:18px;font-size:17px}
+.about-img{position:relative}
+.about-img img{border-radius:6px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.about-img .tag{position:absolute;left:-28px;bottom:36px;background:var(--gold);color:#111;padding:20px 26px;font-family:Anton,sans-serif;font-size:30px;line-height:1;text-transform:uppercase}
+.about-img .tag small{display:block;font-family:Inter;font-weight:700;font-size:11px;letter-spacing:.14em;margin-top:6px}
+
+/* CORE */
+.core{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
+.step{background:var(--bg2);padding:34px 30px 38px;min-height:220px;transition:.25s}
+.step:hover{background:#191919}
+.step .n{font-family:Anton,sans-serif;font-size:56px;color:var(--gold);line-height:1}
+.step h3{font-size:20px;margin:16px 0 10px}
+.step p{color:var(--muted);font-size:15px}
+.core-imgs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px}
+.core-imgs figure{position:relative;overflow:hidden;border-radius:4px}
+.core-imgs img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:.5s}
+.core-imgs figure:hover img{transform:scale(1.04)}
+.core-imgs figcaption{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.65);padding:6px 10px}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:stretch}
+.svc-img img{width:100%;height:100%;object-fit:cover;border-radius:6px;min-height:520px}
+.svc-list{border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:28px 0;border-bottom:1px solid var(--line)}
+.svc .ic{width:44px;height:44px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:700}
+.svc h3{font-size:22px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.02em}
+.svc p{color:var(--muted)}
+
+/* PRODUCTS */
+.products{background:var(--bg2)}
+.prod-gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:220px;gap:14px;margin-bottom:60px}
+.prod-gallery figure{position:relative;overflow:hidden;border-radius:4px;background:#1e1e1e}
+.prod-gallery img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.prod-gallery figure:hover img{transform:scale(1.05)}
+.prod-gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);font-weight:600;font-size:14px}
+.g1{grid-column:span 2;grid-row:span 2}.g2{grid-column:span 2}.g3{grid-column:span 2}.g4{grid-column:span 2}.g5{grid-column:span 2}
+.g6{grid-column:span 3}.g7{grid-column:span 3}
+.make{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.make div{padding:34px;border-radius:6px}
+.make .yes{background:var(--card);border:1px solid var(--line)}
+.make .no{border:1px dashed #444}
+.make h3{font-family:Anton,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;margin-bottom:18px}
+.make ul{list-style:none;columns:2;column-gap:30px}
+.make .no ul{columns:1}
+.make li{padding:9px 0 9px 28px;position:relative;break-inside:avoid;border-bottom:1px solid #222;font-size:15px}
+.make .yes li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.make .no li::before{content:"✕";position:absolute;left:0;color:#777}
+.make .no li{color:var(--muted)}
+
+/* READY DESIGN */
+.catalog{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-color:var(--gold) #222}
+.catalog a{flex:0 0 230px;scroll-snap-align:start;border-radius:6px;overflow:hidden;position:relative}
+.catalog img{width:100%;aspect-ratio:7/10;object-fit:cover;transition:.4s}
+.catalog a:hover img{transform:translateY(-6px)}
+.rd-cta{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:40px;padding:30px 34px;background:var(--gold);color:#111;border-radius:6px;flex-wrap:wrap}
+.rd-cta h3{font-family:Anton,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;line-height:1.05}
+.rd-cta .btn{background:#111;color:#fff;border-color:#111}
+
+/* CASE STUDIES */
+.case{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:70px 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0;padding-top:0}
+.case.rev .case-media{order:2}
+.case-media{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.case-media img{width:100%;height:100%;object-fit:cover;border-radius:4px;aspect-ratio:3/4}
+.case-media img.wide{grid-column:span 2;aspect-ratio:16/8}
+.case .num{font-family:Anton,sans-serif;font-size:15px;letter-spacing:.2em;color:var(--gold)}
+.case h3{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(38px,5vw,60px);text-transform:uppercase;line-height:1;margin:10px 0 8px}
+.case .client{color:var(--muted);font-size:14px;margin-bottom:26px}
+.case .client b{color:var(--text)}
+blockquote{border-left:3px solid var(--gold);padding:6px 0 6px 22px;font-size:21px;font-weight:600;font-style:italic;margin-bottom:26px;line-height:1.45}
+.case dl dt{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:16px}
+.case dl dd{color:#cfcfcf}
+
+/* CLIENTS */
+.clients{background:var(--bg2);text-align:center}
+.clients .logo-panel{background:#fff;border-radius:8px;padding:30px;max-width:900px;margin:0 auto}
+.clients .logo-panel img{margin:0 auto}
+
+/* BRANDS */
+.brands-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center}
+.brands h2{font-size:clamp(52px,8vw,110px);margin:16px 0 20px}
+.brands .sub{font-size:20px;font-weight:600;margin-bottom:16px}
+.brands p{color:#cfcfcf;margin-bottom:24px}
+.brand-names{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.brand-names span{border:1px solid var(--gold);color:var(--gold);padding:8px 18px;border-radius:999px;font-weight:700;letter-spacing:.12em;font-size:14px}
+.quote-sig{font-family:Anton,sans-serif;font-size:28px;text-transform:uppercase;line-height:1.1}
+.quote-sig small{display:block;font-family:Inter;font-size:14px;color:var(--muted);text-transform:none;margin-top:8px}
+.brand-imgs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end}
+.brand-imgs img{width:100%;object-fit:cover;border-radius:4px;aspect-ratio:9/16}
+.brand-imgs img:nth-child(2){aspect-ratio:3/5;transform:translateY(-40px)}
+
+/* WHY + FAQ */
+.why{background:var(--bg2)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:90px}
+.why-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:30px}
+.why-card b{font-family:Anton,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;line-height:1.1}
+.why-card p{color:var(--muted);font-size:15px}
+.faq-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:60px}
+.faq-wrap h2{font-size:clamp(48px,6vw,80px);margin-top:14px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:600;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:28px;color:var(--gold);transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 40px 24px 0}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px}
+.contact h2{font-size:clamp(56px,9vw,120px);margin:16px 0 20px}
+.contact .intro{color:#cfcfcf;font-size:18px;margin-bottom:34px;max-width:440px}
+.info{list-style:none;border-top:1px solid var(--line)}
+.info li{display:grid;grid-template-columns:130px 1fr;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.info li span{color:var(--muted);text-transform:uppercase;font-size:12px;letter-spacing:.12em;padding-top:3px}
+.info a:hover{color:var(--gold)}
+form{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:34px}
+form h3{font-family:Anton,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;margin-bottom:6px}
+form .note{color:var(--muted);font-size:14px;margin-bottom:22px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#bdbdbd;margin-bottom:6px}
+input,select,textarea{width:100%;background:#0e0e0e;border:1px solid #333;border-radius:6px;padding:13px 14px;color:var(--text);font:inherit;font-size:15px;margin-bottom:16px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+form .btn{width:100%;justify-content:center;cursor:pointer;font-family:inherit}
+.thanks{display:grid;grid-template-columns:1.3fr 1fr;margin-top:90px;border-radius:8px;overflow:hidden;background:var(--gold);color:#111}
+.thanks img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.thanks div{padding:46px;display:flex;flex-direction:column;justify-content:center}
+.thanks h3{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(50px,6vw,84px);line-height:.95;text-transform:uppercase}
+.thanks p{font-weight:600;margin-top:14px}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  section{padding:80px 0}
+  .nav ul,.nav .btn{display:none}
+  .burger{display:block}
+  header.open{background:rgba(10,10,10,.97)}
+  header.open .nav ul{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:rgba(10,10,10,.97);padding:10px 24px 26px;gap:0;border-bottom:1px solid var(--line)}
+  header.open .nav ul a{display:block;padding:14px 0;border-bottom:1px solid #222;font-size:17px}
+  .trust{grid-template-columns:1fr 1fr}
+  .about-grid,.svc-grid,.case,.brands-grid,.faq-wrap,.contact-grid,.thanks,.make{grid-template-columns:1fr;gap:40px}
+  .case.rev .case-media{order:0}
+  .about-img .tag{left:16px}
+  .steps,.core-imgs,.why-grid{grid-template-columns:1fr 1fr}
+  .svc-img img{min-height:360px;max-height:520px}
+  .prod-gallery{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+  .g1,.g2,.g3,.g4,.g5,.g6,.g7{grid-column:span 1;grid-row:span 1}
+  .g1{grid-column:span 2;grid-row:span 2}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  .steps,.core-imgs,.why-grid{grid-template-columns:1fr}
+  .make ul{columns:1}
+  .row2{grid-template-columns:1fr}
+  .info li{grid-template-columns:1fr;gap:2px}
+  .catalog a{flex-basis:200px}
+  .brand-imgs img:nth-child(2){transform:none}
+  .hero{padding-bottom:50px}
+  .trust b{font-size:30px}
+  .rd-cta h3{font-size:24px}
+  .thanks div{padding:32px}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand">KILANGBUATBAJU<span>.COM</span></a>
+    <ul id="menu">
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#servis">Servis</a></li>
+      <li><a href="#produk">Produk</a></li>
+      <li><a href="#case">Case Study</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#hubungi">Hubungi</a></li>
+    </ul>
+    <a class="btn btn-gold wa" href="#">Sebut Harga</a>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('top').classList.toggle('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <span class="eyebrow">Apparel Manufacturer</span>
+    <h1 class="display">Quality and <span class="gold">due date</span> matters</h1>
+    <p class="lead">Kilang pakaian in-house untuk korporat, kerajaan dan NGO. Dari reka bentuk, cetakan, heat transfer hingga jahitan akhir, semuanya dibuat di bawah satu bumbung.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold wa" href="#">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.8-.2 1.4Z"/></svg>
+        Dapatkan Sebut Harga</a>
+      <a class="btn btn-ghost" href="#case">Lihat Case Study</a>
+    </div>
+    <div class="trust">
+      <div><b>17</b><span>Tahun pengalaman</span></div>
+      <div><b>100%</b><span>In-house</span></div>
+      <div><b>10</b><span>Helai minimum</span></div>
+      <div><b>2</b><span>Minggu tempoh siap</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="tentang">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="eyebrow">What is our core</span>
+      <h2 class="display">From fibers to <span class="gold">fashion</span></h2>
+      <p>Di kilangbuatbaju.com, semua proses pembuatan pakaian dilakukan sepenuhnya secara in-house. Bermula dari reka bentuk, cetakan atas kain, heat transfer hingga ke proses jahitan akhir, semuanya diurus oleh pasukan kami sendiri.</p>
+      <p>Ini memastikan kawalan kualiti terbaik dan penghantaran yang lebih pantas kepada pelanggan.</p>
+      <p>Dengan 17 tahun pengalaman membuat t-shirt, jersi dan pakaian fesyen, kami kini fokus kepada pakaian korporat dan kerajaan: kemeja, polo, baju batik korporat dan uniform staf.</p>
+    </div>
+    <div class="about-img reveal">
+      <img src="img/rak-baju.jpg" alt="Baju korporat siap jahit di kilang" loading="lazy">
+      <div class="tag">Fabricating<br>our future<small>KILANGBUATBAJU.COM</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE ACTIVITIES -->
+<section class="core">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Satu kilang, satu pasukan</span><h2 class="display">Core <span class="gold">activities</span></h2></div>
+      <p>Dari idea hingga baju siap, setiap langkah dibuat di kilang kami sendiri di Bandar Teknologi Kajang.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="n">01</div><h3>Reka bentuk & pola</h3><p>Design ikut identiti brand, pola dibangunkan sendiri oleh R&D kami.</p></div>
+      <div class="step"><div class="n">02</div><h3>Cetakan atas kain</h3><p>Cetakan sublimasi resolusi tinggi, warna dipadankan dengan kod brand.</p></div>
+      <div class="step"><div class="n">03</div><h3>Heat transfer</h3><p>Logo, nama dan jawatan staf dipindah dengan kemas dan tahan lama.</p></div>
+      <div class="step"><div class="n">04</div><h3>Potongan laser</h3><p>Potongan yang tepat dan konsisten untuk setiap saiz.</p></div>
+      <div class="step"><div class="n">05</div><h3>Jahitan akhir</h3><p>Pasukan jahit dalaman kami siapkan setiap helai.</p></div>
+      <div class="step"><div class="n">06</div><h3>QC & penghantaran</h3><p>Semakan kualiti sebelum dibungkus dan dihantar ikut tarikh yang dijanjikan.</p></div>
+    </div>
+    <div class="core-imgs reveal">
+      <figure><img src="img/proses-cetak.jpg" alt="Mesin cetak sublimasi" loading="lazy"><figcaption>Cetakan</figcaption></figure>
+      <figure><img src="img/laser.jpg" alt="Mesin potong laser" loading="lazy"><figcaption>Potongan laser</figcaption></figure>
+      <figure><img src="img/qc.jpg" alt="Semakan kualiti dan lipat baju" loading="lazy"><figcaption>QC & bungkus</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servis">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Apa yang kami bantu</span><h2 class="display">Our <span class="gold">services</span></h2></div>
+      <p>Bukan sekadar jahit baju. Kami bantu dari pemilihan design hingga setiap staf dapat saiz yang betul.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-img reveal"><img src="img/batik-model.jpg" alt="Model berbaju batik korporat" loading="lazy"></div>
+      <div class="svc-list reveal">
+        <div class="svc"><div class="ic">01</div><div><h3>Brand Looks Consultation</h3><p>Kami bantu pilih design dan warna yang mencerminkan profesionalisme dan imej korporat brand anda.</p></div></div>
+        <div class="svc"><div class="ic">02</div><div><h3>Custom Design</h3><p>Design khas ikut identiti syarikat, dari warna, potongan, material hingga butiran halus. Bukan sekadar baju katalog.</p></div></div>
+        <div class="svc"><div class="ic">03</div><div><h3>Personalisation Options</h3><p>Tambah nama staf, jawatan atau jabatan. Setiap baju unik dan identiti pasukan lebih kukuh.</p></div></div>
+        <div class="svc"><div class="ic">04</div><div><h3>Sizing & Fitting Consultation</h3><p>Panduan saiz dan sample fitting supaya setiap ahli pasukan dapat saiz yang betul dan nampak yakin.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="produk">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">What we make</span><h2 class="display">Produk <span class="gold">kami</span></h2></div>
+      <p>Kami jelas tentang kepakaran kami supaya anda tak buang masa.</p>
+    </div>
+    <div class="prod-gallery reveal">
+      <figure class="g1"><img src="img/batik-korporat.jpg" alt="Kemeja batik korporat" loading="lazy"><figcaption>Kemeja batik korporat</figcaption></figure>
+      <figure class="g2"><img src="img/warga-pendidik.jpg" alt="Baju Warga Pendidik" loading="lazy"><figcaption>Polo korporat & pendidik</figcaption></figure>
+      <figure class="g3"><img src="img/kemeja-hitam.jpg" alt="Kemeja korporat hitam" loading="lazy"><figcaption>Kemeja korporat</figcaption></figure>
+      <figure class="g4"><img src="img/jersi-sekolah.jpg" alt="Jersi sekolah" loading="lazy"><figcaption>Jersi sekolah</figcaption></figure>
+      <figure class="g5"><img src="img/jersi-nfl.jpg" alt="Jersi family NFL" loading="lazy"><figcaption>Family day wear</figcaption></figure>
+      <figure class="g6"><img src="img/rak-baju.jpg" alt="Pit shirt dan topi" loading="lazy"><figcaption>Pit shirt & workshirt</figcaption></figure>
+      <figure class="g7"><img src="img/jersi-familyday.jpg" alt="Jersi family day" loading="lazy"><figcaption>Jersi sublimasi</figcaption></figure>
+    </div>
+    <div class="make reveal">
+      <div class="yes">
+        <h3>Kami <span class="gold">buat</span></h3>
+        <ul>
+          <li>Kemeja korporat lengan pendek & panjang</li>
+          <li>Baju batik / corak korporat (lelaki & muslimah)</li>
+          <li>Polo & t-shirt korporat</li>
+          <li>Pit shirt / baju gaya motorsport</li>
+          <li>Jersi sublimasi (sukan, sekolah, family day)</li>
+          <li>Baju sekolah & warga pendidik</li>
+          <li>Uniform staf dengan nama & jawatan</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>Kami tak buat</h3>
+        <ul>
+          <li>Kostum maskot</li>
+          <li>Sut keselamatan / PPE</li>
+          <li>Baju pengantin & pakaian tradisional</li>
+          <li>Tempahan 1–2 helai</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- READY DESIGN -->
+<section id="ready">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Tak ada designer?</span><h2 class="display">Ready design, <span class="gold">custom print</span></h2></div>
+      <p>Pilih dari katalog design siap kami, tukar warna, logo dan nama, terus cetak.</p>
+    </div>
+    <div class="catalog reveal">
+      <a href="#" class="wa"><img src="img/kat-1.jpg" alt="Football Jersey Catalogue" loading="lazy"></a>
+      <a href="#" class="wa"><img src="img/kat-3.jpg" alt="Corporate Wear Catalogue" loading="lazy"></a>
+      <a href="#" class="wa"><img src="img/kat-4.jpg" alt="NFL Family Wear Catalogue" loading="lazy"></a>
+      <a href="#" class="wa"><img src="img/kat-2.jpg" alt="Convoy Racing Motorsport Catalogue" loading="lazy"></a>
+      <a href="#" class="wa"><img src="img/kat-5.jpg" alt="Fishing Catalogue" loading="lazy"></a>
+      <a href="#" class="wa"><img src="img/kat-6.jpg" alt="Schoolwear Catalogue" loading="lazy"></a>
+      <a href="#" class="wa"><img src="img/kat-7.jpg" alt="Custom Design Catalogue" loading="lazy"></a>
+    </div>
+    <div class="rd-cta reveal">
+      <h3>7 katalog: football, corporate, family,<br>motorsport, fishing, schoolwear & custom</h3>
+      <a class="btn wa" href="#">Minta Katalog</a>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="core" id="case">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Masalah sebenar, penyelesaian sebenar</span><h2 class="display">Case <span class="gold">study</span></h2></div>
+      <p>Tiga masalah yang paling kerap kami dengar daripada pelanggan korporat, dan cara kami selesaikan.</p>
+    </div>
+
+    <article class="case reveal">
+      <div class="case-media">
+        <img src="img/cs1-swatch.jpg" alt="Swatch warna ujian" loading="lazy">
+        <img src="img/cs1-majlis.jpg" alt="Pasukan berbaju merah jambu di majlis anugerah" loading="lazy">
+      </div>
+      <div>
+        <div class="num">CASE STUDY 01</div>
+        <h3>Color <span class="gold">matching</span></h3>
+        <div class="client">Pelanggan: <b>Pn Rohana</b></div>
+        <blockquote>“Saya nak buat baju, tapi takut warna lari, tak sama dengan brand code kami.”</blockquote>
+        <dl>
+          <dt>Kenapa penting</dt><dd>Syarikat biasanya ada garis panduan brand yang ketat dengan kod warna Pantone atau CMYK. Sedikit beza warna pun boleh nampak tak profesional dan rosakkan imej brand.</dd>
+          <dt>Penyelesaian kami</dt><dd>Kami cetak swatch warna ujian dan padankan dengan kod brand sebelum produksi penuh.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="case rev reveal">
+      <div class="case-media">
+        <img src="img/cs2-ukur.jpg" alt="Ukur saiz badan" loading="lazy">
+        <img src="img/cs2-group.jpg" alt="Kumpulan berbaju batik korporat" loading="lazy" style="aspect-ratio:3/4">
+      </div>
+      <div>
+        <div class="num">CASE STUDY 02</div>
+        <h3>Sizing & <span class="gold">fitting</span></h3>
+        <div class="client">Pelanggan: <b>Navindran</b> · NGO, badan kerajaan, VIP, SME</div>
+        <blockquote>“Saya nak buat baju, tapi ada yang badan besar, ada Dato’ nak baju dia ngam-ngam.”</blockquote>
+        <dl>
+          <dt>Kenapa penting</dt><dd>Tanpa fitting, staf selalu dapat baju terlalu ketat, terlalu longgar atau tak seimbang.</dd>
+          <dt>Penyelesaian kami</dt><dd>Sample fitting untuk pasukan supaya semua dapat saiz betul dari awal, dan potongan khas (custom cut) untuk VIP.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <div class="case-media">
+        <img src="img/cs3-klfw.jpg" alt="Pentas Kuala Lumpur Fashion Week" loading="lazy" class="wide">
+        <img src="img/cs3-pola.jpg" alt="Pembangunan pola di komputer" loading="lazy">
+        <img src="img/cs3-backstage.jpg" alt="Backstage fashion week" loading="lazy">
+      </div>
+      <div>
+        <div class="num">CASE STUDY 03</div>
+        <h3>Custom cuts & <span class="gold">design</span></h3>
+        <div class="client">Pelanggan: <b>Wan Kadiaaq</b></div>
+        <blockquote>“Kami tiada fashion designer.”</blockquote>
+        <dl>
+          <dt>Penyelesaian kami</dt><dd>Kami bantu pilih design dan warna yang sesuai dengan imej korporat.</dd>
+          <dt>Custom pattern development</dt><dd>R&D kami bangunkan pola khas untuk setiap projek, bukan template generik. Contohnya baju dwi-guna untuk kerja pejabat dan lapangan.</dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:46px">
+      <span class="eyebrow">My network</span>
+      <h2 class="display" style="font-size:clamp(44px,7vw,88px);margin-top:14px">Trusted <span class="gold">by</span></h2>
+      <p style="color:var(--muted);max-width:560px;margin:16px auto 0">Dipercayai oleh klinik, sekolah renang, pengedar dan syarikat korporat di seluruh Malaysia.</p>
+    </div>
+    <div class="logo-panel reveal"><img src="img/logo-klien.jpg" alt="Logo klien kilangbuatbaju.com" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands">
+  <div class="wrap brands-grid">
+    <div class="reveal">
+      <span class="eyebrow">Lebih dari sebuah kilang</span>
+      <h2 class="display">We don't just <span class="gold">produce</span></h2>
+      <p class="sub">We do own retail brands to deep dive your need.</p>
+      <p>Kami juga jalankan brand retail sendiri. Sebab itu kami faham apa yang pelanggan akhir mahu: fabrik yang selesa, potongan yang cantik dan design yang laku.</p>
+      <div class="brand-names"><span>KIMYRA</span><span>FATYRA</span><span>BOXLAB</span></div>
+      <div class="quote-sig">“It is my passion to produce <span class="gold">good product</span>.”<small>Muhammad Fitri, COO Kimyra International Sdn Bhd</small></div>
+    </div>
+    <div class="brand-imgs reveal">
+      <img src="img/brand-1.jpg" alt="Produk brand sendiri" loading="lazy">
+      <img src="img/brand-2.jpg" alt="Produk brand sendiri" loading="lazy">
+      <img src="img/brand-3.jpg" alt="Produk brand sendiri" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- WHY + FAQ -->
+<section class="why" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Kenapa kami</span><h2 class="display">Why <span class="gold">kilangbuatbaju</span></h2></div>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card"><b>17 tahun</b><p>Pengalaman membuat t-shirt, jersi dan pakaian fesyen.</p></div>
+      <div class="why-card"><b>100% in-house</b><p>Design, cetak, heat transfer, potong dan jahit dalam satu kilang.</p></div>
+      <div class="why-card"><b>Warna tepat</b><p>Ikut kod Pantone atau CMYK brand anda.</p></div>
+      <div class="why-card"><b>Sample fitting</b><p>Dan potongan khas untuk VIP.</p></div>
+      <div class="why-card"><b>Pola sendiri</b><p>Oleh pasukan R&D kami, bukan template generik.</p></div>
+      <div class="why-card"><b>Tarikh dijaga</b><p>Quality and due date matters.</p></div>
+    </div>
+    <div class="faq-wrap">
+      <div class="reveal"><span class="eyebrow">Soalan lazim</span><h2 class="display">FAQ</h2></div>
+      <div class="reveal">
+        <details><summary>Berapa minimum tempahan?</summary><p>Minimum 10 helai setiap design. Kami tidak ambil tempahan 1–2 helai.</p></details>
+        <details><summary>Berapa lama tempoh siap?</summary><p>Biasanya 2 minggu selepas design disahkan. Boleh dirunding untuk tempahan segera.</p></details>
+        <details><summary>Boleh buat sample dulu?</summary><p>Ya, kami sediakan sample sebelum produksi penuh. Caj sample bergantung pada butiran produk, jadi ceritakan dulu baju yang anda mahu dan kami beri harga.</p></details>
+        <details><summary>Boleh letak nama staf dan jawatan?</summary><p>Boleh, setiap helai boleh ada nama, jawatan atau jabatan berbeza.</p></details>
+        <details><summary>Kami tiada designer, boleh bantu?</summary><p>Boleh. Pilih dari katalog Ready Design atau kami reka dari kosong ikut brief anda.</p></details>
+        <details><summary>Boleh padankan warna logo syarikat?</summary><p>Boleh. Beri kod Pantone atau CMYK, kami cetak swatch ujian dulu.</p></details>
+        <details><summary>Bagaimana cara penghantaran?</summary><p>Tiga pilihan: ambil sendiri di kilang (Bandar Teknologi Kajang), pos, atau Lalamove.</p></details>
+        <details><summary>Boleh terima PO / invois untuk kerajaan dan syarikat?</summary><p>Boleh, tertakluk kepada permohonan dan tapisan.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="hubungi">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Get in touch</span>
+        <h2 class="display">Jom <span class="gold">bincang</span></h2>
+        <p class="intro">Ceritakan projek anda. Kami balas dengan cadangan design dan sebut harga.</p>
+        <ul class="info">
+          <li><span>WhatsApp</span><a class="wa" href="#">018-368 4358</a></li>
+          <li><span>Emel</span><a href="mailto:fitri2f.kimyra@gmail.com">fitri2f.kimyra@gmail.com</a></li>
+          <li><span>Website</span><a href="https://www.kilangbuatbaju.com">www.kilangbuatbaju.com</a></li>
+          <li><span>Kilang</span><a href="https://maps.google.com/?q=Bandar+Teknologi+Kajang" target="_blank" rel="noopener">Bandar Teknologi Kajang, Selangor</a></li>
+          <li><span>Penghantaran</span>Pickup di kilang · Pos · Lalamove</li>
+        </ul>
+      </div>
+      <form class="reveal" id="quote">
+        <h3>Minta <span class="gold">sebut harga</span></h3>
+        <p class="note">Isi ringkas, mesej akan dibuka terus dalam WhatsApp.</p>
+        <div class="row2">
+          <div><label for="f-nama">Nama</label><input id="f-nama" required></div>
+          <div><label for="f-org">Syarikat / Agensi</label><input id="f-org"></div>
+        </div>
+        <div class="row2">
+          <div><label for="f-jenis">Jenis baju</label>
+            <select id="f-jenis"><option>Kemeja korporat</option><option>Baju batik korporat</option><option>Polo / t-shirt</option><option>Pit shirt / workshirt</option><option>Jersi sublimasi</option><option>Baju sekolah / pendidik</option><option>Lain-lain</option></select></div>
+          <div><label for="f-qty">Anggaran kuantiti</label><input id="f-qty" type="number" min="10" placeholder="Minimum 10" required></div>
+        </div>
+        <label for="f-tarikh">Tarikh perlu siap</label><input id="f-tarikh" type="date">
+        <label for="f-nota">Butiran tambahan</label><textarea id="f-nota" rows="3" placeholder="Warna, logo, saiz, design..."></textarea>
+        <button class="btn btn-gold" type="submit">Hantar melalui WhatsApp</button>
+      </form>
+    </div>
+    <div class="thanks reveal">
+      <img src="img/pasukan.jpg" alt="Pasukan dan pelanggan kilangbuatbaju.com" loading="lazy">
+      <div><h3>Thank you</h3><p>Terima kasih kerana mempercayai kilangbuatbaju.com.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 KILANGBUATBAJU.COM · Kimyra International Sdn Bhd</span>
+    <span>Bandar Teknologi Kajang, Selangor</span>
+  </div>
+</footer>
+
+<a class="wa-float wa" href="#" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.8-.2 1.4Z"/></svg>
+</a>
+
+<script>
+var WA='60183684358';
+var waLink=function(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)};
+document.querySelectorAll('a.wa').forEach(function(a){
+  a.href=waLink('Salam kilangbuatbaju.com, saya nak dapatkan sebut harga baju.');
+  a.target='_blank';a.rel='noopener';
+});
+document.getElementById('quote').addEventListener('submit',function(e){
+  e.preventDefault();
+  var v=function(id){return document.getElementById(id).value.trim()};
+  var msg='Salam kilangbuatbaju.com, saya nak sebut harga.\n'+
+    'Nama: '+v('f-nama')+'\n'+
+    (v('f-org')?'Syarikat/Agensi: '+v('f-org')+'\n':'')+
+    'Jenis baju: '+v('f-jenis')+'\n'+
+    'Kuantiti: '+v('f-qty')+' helai\n'+
+    (v('f-tarikh')?'Tarikh perlu siap: '+v('f-tarikh')+'\n':'')+
+    (v('f-nota')?'Butiran: '+v('f-nota'):'');
+  window.open(waLink(msg),'_blank');
+});
+document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('top').classList.remove('open')})});
+window.addEventListener('scroll',function(){document.getElementById('top').classList.toggle('scrolled',window.scrollY>40)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
