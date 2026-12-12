@@ -59,11 +59,13 @@ place='''(function(){
       }
       HIDE.forEach(function(id){ var e=document.getElementById(id); if(e && e.style.display!=='none') e.style.display='none'; });
       if(k.style.display==='none') k.style.display='';
+      if(!document.body.classList.contains('kbb-on')) document.body.classList.add('kbb-on');
       if(document.title!==TITLE) document.title=TITLE;
       document.querySelectorAll('[class*="PopupManagerModal"]').forEach(function(m){ var r=m.closest('.ant-modal-root'); if(r && r.style.display!=='none') r.style.display='none'; });
       if(document.body.style.overflow==='hidden') document.body.style.overflow='';
     } else {
       if(k.style.display!=='none') k.style.display='none';
+      if(document.body.classList.contains('kbb-on')) document.body.classList.remove('kbb-on');
       HIDE.forEach(function(id){ var e=document.getElementById(id); if(e && e.style.display==='none') e.style.display=''; });
     }
   }
