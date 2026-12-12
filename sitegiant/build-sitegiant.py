@@ -46,19 +46,36 @@ body=re.sub(r'<header id="top">.*?</header>','',body,flags=re.S)
 js=js.replace("document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('top').classList.remove('open')})});",'')
 js=js.replace("window.addEventListener('scroll',function(){document.getElementById('top').classList.toggle('scrolled',window.scrollY>40)});",'')
 js=js.replace("document.querySelectorAll('a.wa')","document.querySelectorAll('#kbb a.wa')").replace("document.querySelectorAll('.reveal')","document.querySelectorAll('#kbb .reveal')")
+body=re.sub(r'<a class="wa-float wa".*?</a>','',body,flags=re.S)
+place='''(function(){
+  function place(){
+    var k=document.getElementById('kbb'); if(!k) return;
+    var m=document.getElementById('kbb-mount');
+    var onPage=/\\/pages\\/korporat/i.test(location.pathname);
+    if(onPage && m){
+      var host=document.getElementById('Styled_CustomPageDiv')||m.closest('.container')||m.parentNode;
+      if(host && k.nextElementSibling!==host){ host.parentNode.insertBefore(k,host); }
+      if(host && host.style.display!=='none'){ host.style.display='none'; }
+      if(k.style.display==='none'){ k.style.display=''; }
+    } else if(k.style.display!=='none'){ k.style.display='none'; }
+  }
+  place();
+  new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
+})();'''
 out=f'''<!-- KILANGBUATBAJU.COM korporat page: start -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 {sc}
 </style>
-<div id="kbb">
+<div id="kbb" style="display:none">
 {body.strip()}
 </div>
 <script>
 (function(){{
 {js.strip()}
 }})();
+{place}
 </script>
 <!-- KILANGBUATBAJU.COM korporat page: end -->
 '''
