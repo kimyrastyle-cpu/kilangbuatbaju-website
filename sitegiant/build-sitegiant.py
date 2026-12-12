@@ -77,6 +77,8 @@ out=f'''<!-- KILANGBUATBAJU.COM korporat page: start -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+body.kbb-on #page-wrapper,body.kbb-on #StyledHeadlineRotatorDiv,body.kbb-on #chat-container,body.kbb-on .ant-modal-root{{display:none!important}}
+body.kbb-on{{overflow:auto!important;margin:0!important;padding:0!important;background:#0a0a0a}}
 {sc}
 </style>
 <div id="kbb" style="display:none">
