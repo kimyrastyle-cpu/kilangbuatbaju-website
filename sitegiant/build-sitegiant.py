@@ -39,26 +39,33 @@ css=re.sub(r'/\*.*?\*/','',css,flags=re.S)
 sc=scope(css)
 sc=sc.replace('url(img/',f'url({CDN}img/')
 # our fixed header would clash with SiteGiant's own header: make it static
-sc+='\n#kbb header{position:relative!important;background:var(--bg)}\n#kbb .hero{min-height:88vh;padding-top:60px}\n#kbb{font-size:16px;line-height:1.6;background:var(--bg);color:var(--text);overflow-x:hidden}\n#kbb h1,#kbb h2,#kbb h3,#kbb h4,#kbb p,#kbb li,#kbb summary,#kbb button,#kbb input,#kbb select,#kbb textarea,#kbb label,#kbb dt,#kbb dd,#kbb blockquote{font-family:Inter,system-ui,sans-serif;color:inherit}\n#kbb img{max-width:100%;height:auto}\n#kbb ul{padding:0;margin:0}\n#kbb a{color:inherit}\n'
+sc+='\n#kbb{font-size:16px;line-height:1.6;background:var(--bg);color:var(--text);overflow-x:hidden}\n#kbb h1,#kbb h2,#kbb h3,#kbb h4,#kbb p,#kbb li,#kbb summary,#kbb button,#kbb input,#kbb select,#kbb textarea,#kbb label,#kbb dt,#kbb dd,#kbb blockquote{font-family:Inter,system-ui,sans-serif;color:inherit}\n#kbb img{max-width:100%;height:auto}\n#kbb ul{padding:0;margin:0}\n#kbb a{color:inherit}\n'
 body=body.replace('src="img/',f'src="{CDN}img/')
 # drop our own top nav (SiteGiant already has a header) 
-body=re.sub(r'<header id="top">.*?</header>','',body,flags=re.S)
-js=js.replace("document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('top').classList.remove('open')})});",'')
-js=js.replace("window.addEventListener('scroll',function(){document.getElementById('top').classList.toggle('scrolled',window.scrollY>40)});",'')
+
+
+
 js=js.replace("document.querySelectorAll('a.wa')","document.querySelectorAll('#kbb a.wa')").replace("document.querySelectorAll('.reveal')","document.querySelectorAll('#kbb .reveal')")
-body=re.sub(r'<a class="wa-float wa".*?</a>','',body,flags=re.S)
 place='''(function(){
+  var HIDE=['page-wrapper','StyledHeadlineRotatorDiv','chat-container'];
+  function onOurPage(){ return /^\\/(pages\\/korporat\\/?)?$/i.test(location.pathname); }
   function place(){
     var k=document.getElementById('kbb'); if(!k) return;
-    var m=document.getElementById('kbb-mount');
-    var onPage=/\\/pages\\/korporat/i.test(location.pathname);
-    if(onPage && m){
-      var host=document.getElementById('Styled_CustomPageDiv')||m.closest('.container')||m.parentNode;
-      if(host && k.nextElementSibling!==host){ host.parentNode.insertBefore(k,host); }
-      if(host && host.style.display!=='none'){ host.style.display='none'; }
-      if(k.style.display==='none'){ k.style.display=''; }
-    } else if(k.style.display!=='none'){ k.style.display='none'; }
+    var on=onOurPage();
+    if(on){
+      if(k.parentNode!==document.body || k.nextElementSibling!==document.getElementById('page-wrapper')){
+        var pw=document.getElementById('page-wrapper');
+        if(pw){ document.body.insertBefore(k,pw); }
+      }
+      HIDE.forEach(function(id){ var e=document.getElementById(id); if(e && e.style.display!=='none') e.style.display='none'; });
+      if(k.style.display==='none') k.style.display='';
+      if(document.title!==TITLE) document.title=TITLE;
+    } else {
+      if(k.style.display!=='none') k.style.display='none';
+      HIDE.forEach(function(id){ var e=document.getElementById(id); if(e && e.style.display==='none') e.style.display=''; });
+    }
   }
+  var TITLE='KILANGBUATBAJU.COM | Kilang Pakaian Korporat In-House';
   place();
   new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
 })();'''
